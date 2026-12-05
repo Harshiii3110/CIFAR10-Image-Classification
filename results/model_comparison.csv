@@ -1,0 +1,5 @@
+Metric,Custom CNN,MobileNetV2
+Test Accuracy,0.7977,0.8936
+Test Loss,0.6084,0.3575
+Macro F1-Score,0.796,0.893
+Weighted F1-Score,0.796,0.893
