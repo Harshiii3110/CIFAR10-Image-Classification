@@ -1,26 +1,30 @@
- <div align="center">
+<div align="center">
 
-# CIFAR-10 Image Classification Using Deep Learning
+# CIFAR-10 Image Classification
 
 ### Custom CNN vs MobileNetV2 Transfer Learning
 
-**A Comparative Study of Deep Learning Approaches for Multi-Class Image Classification**
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=flat&logo=googlecolab&logoColor=white)
+<br/>
+
+![Custom CNN Accuracy](https://img.shields.io/badge/Custom_CNN-80.28%25-blue?style=flat)
+![MobileNetV2 Accuracy](https://img.shields.io/badge/MobileNetV2-89.13%25-success?style=flat)
+
+![Dataset](https://img.shields.io/badge/Dataset-CIFAR--10-purple?style=flat)
+![Images](https://img.shields.io/badge/Images-60K-lightgrey?style=flat)
+![Classes](https://img.shields.io/badge/Classes-10-lightgrey?style=flat)
+
+</div>
 
 <br/>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square&logo=python&logoColor=white)
-
-<br/>
-
-**89.36% Test Accuracy**
-
-**60,000 Images | 10 Classes | 2 Deep Learning Models**
+**MobileNetV2 outperformed Custom CNN by 8.85 percentage points.**
 
 </div>
 
@@ -31,7 +35,7 @@
 1. [Introduction](#1-introduction)
 2. [Problem Statement](#2-problem-statement)
 3. [Project Objectives](#3-project-objectives)
-4. [Dataset Description and Source](#4-dataset-description-and-source)
+4. [Dataset Description](#4-dataset-description)
 5. [Tools and Technologies](#5-tools-and-technologies)
 6. [Project Workflow](#6-project-workflow)
 7. [Data Exploration and Preprocessing](#7-data-exploration-and-preprocessing)
@@ -45,7 +49,7 @@
 15. [Comparative Analysis](#15-comparative-analysis)
 16. [Project Structure](#16-project-structure)
 17. [Installation and Execution](#17-installation-and-execution)
-18. [Key Observations](#18-key-observations)
+18. [Key Findings](#18-key-findings)
 19. [Conclusion](#19-conclusion)
 20. [Future Enhancements](#20-future-enhancements)
 21. [References](#21-references)
@@ -54,14 +58,14 @@
 
 ## 1. Introduction
 
-Image classification is a fundamental task in computer vision that enables machines to recognize and categorize objects present in digital images.
+Image classification is a fundamental computer vision task that enables machines to recognize and categorize objects present in digital images.
 
 This project implements a complete image classification pipeline using the CIFAR-10 benchmark dataset. Two deep learning approaches are developed and compared:
 
 - **Custom Convolutional Neural Network (CNN):** A neural network designed and trained from scratch.
 - **MobileNetV2 Transfer Learning:** An ImageNet-pretrained convolutional neural network adapted to CIFAR-10 through transfer learning and fine-tuning.
 
-The project covers the complete workflow, including dataset loading, exploration, preprocessing, normalization, data augmentation, model development, training, evaluation, visualization, and inference.
+The project covers dataset loading, exploration, preprocessing, normalization, data augmentation, model development, training, evaluation, visualization, and inference.
 
 The primary objective is to investigate how transfer learning performs compared with a custom CNN trained from scratch.
 
@@ -88,40 +92,15 @@ The objective is to develop deep learning models capable of classifying RGB imag
 - Demonstrate inference using sample test images with predicted labels and confidence scores.
 - Compare both models and identify the better-performing approach.
 
-## 4. Dataset Description and Source
+## 4. Dataset Description
 
 ### 4.1 Dataset Information
 
 **Dataset:** CIFAR-10
 
-CIFAR-10 is a benchmark image classification dataset containing 60,000 RGB images distributed across ten mutually exclusive object categories.
-
-The dataset was created by **Alex Krizhevsky, Vinod Nair, and Geoffrey Hinton** as a labeled subset of the 80 Million Tiny Images dataset.
+CIFAR-10 is a benchmark image classification dataset containing 60,000 RGB images distributed across ten object categories.
 
 Each image has a resolution of 32 × 32 pixels and belongs to one of ten classes.
-
-### 4.2 Original Dataset Source
-
-The original dataset is provided by the University of Toronto.
-
-- **Official Dataset Website:** [CIFAR-10 and CIFAR-100 Datasets](https://www.cs.toronto.edu/~kriz/cifar.html)
-- **Dataset Documentation:** [TensorFlow Keras CIFAR-10 API](https://www.tensorflow.org/api_docs/python/tf/keras/datasets/cifar10/load_data)
-- **Original Dataset Paper:** [Learning Multiple Layers of Features from Tiny Images](https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf)
-
-### 4.3 Dataset Loading Method
-
-The dataset is loaded directly using the TensorFlow Keras built-in dataset API.
-
-```python
-# Load CIFAR-10 dataset
-(x_train, y_train), (x_test, y_test) = tf.keras.datasets.cifar10.load_data()
-```
-
-This method automatically downloads and loads the original training and testing arrays.
-
-The dataset is not manually split from a downloaded image folder. The original CIFAR-10 training and testing partitions are preserved.
-
-### 4.4 Dataset Specifications
 
 | Property | Description |
 |---|---|
@@ -135,7 +114,25 @@ The dataset is not manually split from a downloaded image folder. The original C
 | Original Image Data Type | uint8 |
 | Original Pixel Range | 0–255 |
 
-### 4.5 Dataset Classes
+### 4.2 Dataset Source
+
+The original dataset is provided by the University of Toronto.
+
+- [Official CIFAR-10 Dataset](https://www.cs.toronto.edu/~kriz/cifar.html)
+- [TensorFlow Keras CIFAR-10 API](https://www.tensorflow.org/api_docs/python/tf/keras/datasets/cifar10/load_data)
+- [Original Dataset Paper](https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf)
+
+### 4.3 Dataset Loading
+
+The dataset is loaded directly using the TensorFlow Keras built-in dataset API.
+
+```python
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.cifar10.load_data()
+```
+
+The original training and testing partitions are preserved.
+
+### 4.4 Dataset Classes
 
 | Class ID | Class Name |
 |---:|---|
@@ -150,11 +147,9 @@ The dataset is not manually split from a downloaded image folder. The original C
 | 8 | Ship |
 | 9 | Truck |
 
-### 4.6 Dataset Distribution
+### 4.5 Dataset Distribution
 
-The original CIFAR-10 training dataset contains 50,000 images, with 5,000 images per class. The official test dataset contains 10,000 images, with 1,000 images per class.
-
-The original training dataset is further divided using stratified sampling.
+The original training dataset is divided using stratified sampling.
 
 | Dataset Split | Number of Images | Images per Class |
 |---|---:|---:|
@@ -164,12 +159,6 @@ The original training dataset is further divided using stratified sampling.
 | **Total** | **60,000** | **6,000** |
 
 The validation set is created from the original training set. The official test set is kept separate for final evaluation.
-
-### 4.7 Dataset Distribution Visualization
-
-The class distribution is explored using a bar chart to verify that all ten categories are represented equally.
-
----
 
 ## 5. Tools and Technologies
 
@@ -185,62 +174,56 @@ The class distribution is explored using a bar chart to verify that all ten cate
 | Scikit-learn | Data splitting and evaluation metrics |
 | Google Colab | Notebook execution and GPU training |
 
-All libraries and tools used are open-source.
-
 ## 6. Project Workflow
 
-The project follows a complete image classification pipeline.
-
 ```text
-                  CIFAR-10 DATASET
+                   CIFAR-10 DATASET
                          |
                          v
-                 DATASET LOADING
+                  DATASET LOADING
                          |
                          v
-                DATASET EXPLORATION
+                 DATASET EXPLORATION
                          |
                          v
-               IMAGE PREPROCESSING
+                IMAGE PREPROCESSING
                          |
                          v
-          NORMALIZATION AND AUGMENTATION
+           NORMALIZATION AND AUGMENTATION
                          |
                          v
-        TRAIN / VALIDATION / TEST PARTITION
+         TRAIN / VALIDATION / TEST PARTITION
                          |
-                +--------+--------+
-                |                 |
-                v                 v
-             CUSTOM CNN        MOBILENETV2
-                |             TRANSFER LEARNING
-                |                 |
-                v                 v
-           MODEL TRAINING      FINE-TUNING
-                |                 |
-                +--------+--------+
-                         |
-                         v
-                  MODEL EVALUATION
-                         |
-             +-----------+-----------+
-             |           |           |
-             v           v           v
-          METRICS    CONFUSION    INFERENCE
-                      MATRIX        DEMO
-             |           |           |
-             +-----------+-----------+
+                 +-------+-------+
+                 |               |
+                 v               v
+              CUSTOM CNN     MOBILENETV2
+                 |          TRANSFER LEARNING
+                 v               |
+            MODEL TRAINING        v
+                              FINE-TUNING
+                 |               |
+                 +-------+-------+
                          |
                          v
-                 MODEL COMPARISON
+                   MODEL EVALUATION
+                         |
+              +----------+----------+
+              |          |          |
+              v          v          v
+            METRICS   CONFUSION  INFERENCE
+                       MATRIX      DEMO
+              |          |          |
+              +----------+----------+
                          |
                          v
-                  EXPORT RESULTS
+                  MODEL COMPARISON
+                         |
+                         v
+                   EXPORT RESULTS
 ```
 
 ## 7. Data Exploration and Preprocessing
-
-Preprocessing is performed separately for the two model architectures because they require different input formats.
 
 ### 7.1 Dataset Exploration
 
@@ -252,8 +235,6 @@ The following properties are examined:
 - Number of images in each class.
 - Class distribution.
 - Sample images from all ten categories.
-
-The exploration confirms that the dataset contains 50,000 training images and 10,000 testing images, with RGB image dimensions of 32 × 32.
 
 ### 7.2 Label Preparation
 
@@ -267,19 +248,14 @@ The images are converted to `float32` and normalized to the range 0 to 1.
 
 **Normalization Formula:**
 
-```text
-Normalized Pixel Value = Original Pixel Value / 255.0
-```
-
-**Python Implementation:**
+\[
+x_{\text{normalized}} = \frac{x}{255.0}
+\]
 
 ```python
-# Normalize image pixel values
 x_train_normalized = x_train.astype("float32") / 255.0
 x_test_normalized = x_test.astype("float32") / 255.0
 ```
-
-This scaling ensures that pixel values fall within a consistent range, helping the model train effectively.
 
 ### 7.4 Training and Validation Split
 
@@ -294,7 +270,7 @@ The official test dataset remains separate and is used for final evaluation.
 
 ### 7.5 Data Augmentation
 
-Data augmentation is incorporated into the Custom CNN architecture to introduce variations in the training images.
+Data augmentation is incorporated into the Custom CNN architecture.
 
 The following transformations are applied:
 
@@ -315,11 +291,7 @@ MobileNetV2 requires a different input preparation pipeline.
 
 The MobileNetV2 pipeline uses the correctly separated 40,000 training images and 10,000 validation images.
 
----
-
 ## 8. Model Development
-
-Two different deep learning approaches are implemented to compare learning from scratch with pretrained feature extraction.
 
 ### 8.1 Model 1 – Custom CNN
 
@@ -400,8 +372,6 @@ Instead of learning all visual features from the beginning, the model reuses pre
 
 This two-phase strategy allows the model to retain useful pretrained features while adapting them to the target dataset.
 
----
-
 ## 9. Training Configuration
 
 ### 9.1 Custom CNN Hyperparameters
@@ -423,10 +393,6 @@ This two-phase strategy allows the model to retain useful pretrained features wh
 - ReduceLROnPlateau – reduces learning rate when validation loss stops improving.
 - ModelCheckpoint – saves the best model based on validation loss.
 
-The model stopped at epoch 37 through early stopping, and the best weights were restored from epoch 29.
-
-**Best Validation Accuracy:** 80.73%
-
 ### 9.2 MobileNetV2 Hyperparameters
 
 | Hyperparameter | Initial Training | Fine-Tuning |
@@ -434,7 +400,7 @@ The model stopped at epoch 37 through early stopping, and the best weights were 
 | Optimizer | Adam | Adam |
 | Learning Rate | 0.001 | 0.00001 |
 | Batch Size | 64 | 64 |
-| Epochs | 20 | 10 |
+| Maximum Epochs | 20 | 10 |
 | Base Model | Frozen | Selected layers unfrozen |
 | Batch Normalization | Frozen | Frozen |
 
@@ -444,15 +410,11 @@ The model stopped at epoch 37 through early stopping, and the best weights were 
 - ReduceLROnPlateau.
 - ModelCheckpoint.
 
-**Best Validation Accuracy after Fine-Tuning:** 89.55%
-
----
-
 ## 10. Model Evaluation
 
 Both models are evaluated using the official CIFAR-10 test dataset containing 10,000 images.
 
-The following metrics are used.
+The following metrics are used:
 
 | Metric | Purpose |
 |---|---|
@@ -467,35 +429,35 @@ The following metrics are used.
 
 | Class | Precision | Recall | F1-Score |
 |---|---:|---:|---:|
-| Airplane | 82.15% | 84.70% | 83.41% |
-| Automobile | 90.91% | 93.00% | 91.94% |
-| Bird | 86.99% | 59.50% | 70.67% |
-| Cat | 74.33% | 58.20% | 65.28% |
-| Deer | 85.73% | 65.50% | 74.26% |
-| Dog | 73.79% | 74.90% | 74.34% |
-| Frog | 58.61% | 96.00% | 72.78% |
-| Horse | 84.32% | 87.10% | 85.69% |
-| Ship | 92.94% | 86.90% | 89.82% |
-| Truck | 84.00% | 91.90% | 87.77% |
-| **Macro Average** | **81.38%** | **79.77%** | **79.60%** |
+| Airplane | 84.60% | 79.10% | 81.76% |
+| Automobile | 91.41% | 91.50% | 91.45% |
+| Bird | 79.32% | 72.10% | 75.54% |
+| Cat | 74.10% | 53.50% | 62.14% |
+| Deer | 79.11% | 80.30% | 79.70% |
+| Dog | 82.96% | 62.30% | 71.16% |
+| Frog | 64.18% | 94.80% | 76.54% |
+| Horse | 87.09% | 85.00% | 86.03% |
+| Ship | 85.22% | 91.10% | 88.06% |
+| Truck | 81.31% | 93.10% | 86.81% |
+| **Macro Average** | **80.93%** | **80.28%** | **79.92%** |
+| **Weighted Average** | **80.93%** | **80.28%** | **79.92%** |
 
 ### 10.2 MobileNetV2 Classification Report
 
 | Class | Precision | Recall | F1-Score |
 |---|---:|---:|---:|
-| Airplane | 89.02% | 90.80% | 89.90% |
-| Automobile | 96.71% | 94.20% | 95.44% |
-| Bird | 90.73% | 86.10% | 88.35% |
-| Cat | 82.51% | 75.00% | 78.58% |
-| Deer | 84.11% | 88.90% | 86.44% |
-| Dog | 84.23% | 82.80% | 83.51% |
-| Frog | 88.87% | 94.20% | 91.46% |
-| Horse | 91.85% | 91.30% | 91.57% |
-| Ship | 92.03% | 95.80% | 93.88% |
-| Truck | 93.29% | 94.50% | 93.89% |
-| **Macro Average** | **89.33%** | **89.36%** | **89.30%** |
-
----
+| Airplane | 90.45% | 90.00% | 90.23% |
+| Automobile | 94.68% | 94.40% | 94.54% |
+| Bird | 89.54% | 87.30% | 88.41% |
+| Cat | 78.85% | 78.30% | 78.58% |
+| Deer | 83.27% | 90.10% | 86.55% |
+| Dog | 84.59% | 81.80% | 83.17% |
+| Frog | 92.06% | 92.70% | 92.38% |
+| Horse | 91.36% | 90.90% | 91.13% |
+| Ship | 93.41% | 93.50% | 93.45% |
+| Truck | 93.42% | 92.30% | 92.86% |
+| **Macro Average** | **89.16%** | **89.13%** | **89.13%** |
+| **Weighted Average** | **89.16%** | **89.13%** | **89.13%** |
 
 ## 11. Training Performance
 
@@ -511,14 +473,6 @@ Training and validation curves are generated to understand how the models learn 
 
 ![Custom CNN Loss Curve](results/visualizations/cnn_loss_curve.png)
 
-**Observations**
-
-- Training accuracy improved throughout the training process.
-- Best validation accuracy reached 80.73%.
-- Training loss decreased consistently.
-- Validation loss fluctuated during training.
-- Early stopping restored the best validation weights.
-
 ### 11.2 MobileNetV2
 
 **Training vs Validation Accuracy**
@@ -529,16 +483,6 @@ Training and validation curves are generated to understand how the models learn 
 
 ![MobileNetV2 Loss Curve](results/visualizations/mobilenetv2_loss_curve.png)
 
-**Observations**
-
-- Initial training improved the pretrained model's classification performance.
-- Fine-tuning began after the initial 20 epochs.
-- Validation accuracy improved during fine-tuning.
-- Best validation accuracy reached 89.55%.
-- Fine-tuning produced a stronger final model, although a training-validation performance gap remained.
-
----
-
 ## 12. Confusion Matrix Analysis
 
 Confusion matrices are generated for both models to evaluate classification performance across individual classes.
@@ -547,28 +491,9 @@ Confusion matrices are generated for both models to evaluate classification perf
 
 ![Custom CNN Confusion Matrix](results/visualizations/cnn_confusion_matrix.png)
 
-**Observations**
-
-- Frog achieved the highest number of correct predictions: 960 out of 1,000.
-- Automobile achieved 930 correct predictions.
-- Cat had the lowest number of correct predictions: 582.
-- Bird, Cat, and Deer showed noticeable confusion with Frog.
-- Cat and Dog were frequently confused.
-
 ### 12.2 MobileNetV2 Confusion Matrix
 
 ![MobileNetV2 Confusion Matrix](results/visualizations/mobilenetv2_confusion_matrix.png)
-
-**Observations**
-
-- Ship achieved 958 correct predictions.
-- Automobile achieved 942 correct predictions.
-- Frog achieved 942 correct predictions.
-- Cat had the lowest number of correct predictions: 750.
-- Cat and Dog remained challenging categories.
-- Overall, the diagonal values are stronger than those of the Custom CNN, indicating better class-wise classification.
-
----
 
 ## 13. Inference and Sample Predictions
 
@@ -581,33 +506,17 @@ For each sample image, the visualization displays:
 - Prediction confidence percentage.
 - Correct or incorrect classification status.
 
-Green labels indicate correct predictions, while red labels indicate incorrect predictions.
-
 ### 13.1 Custom CNN – Sample Predictions
 
 ![Custom CNN Sample Predictions](results/visualizations/cnn_sample_predictions.png)
-
-**Sample Demonstration Result:**
-
-- Total sample images: 10
-- Correct predictions: 7
-- Incorrect predictions: 3
 
 ### 13.2 MobileNetV2 – Sample Predictions
 
 ![MobileNetV2 Sample Predictions](results/visualizations/mobilenetv2_sample_predictions.png)
 
-**Sample Demonstration Result:**
-
-- Total sample images: 10
-- Correct predictions: 9
-- Incorrect predictions: 1
-
-Both models use the same selected test-image indices for this demonstration, allowing a direct comparison.
+Both models use the same selected test-image indices for this demonstration.
 
 Prediction confidence represents the model's estimated probability for its predicted class. A high confidence score does not guarantee that the prediction is correct.
-
----
 
 ## 14. Prediction Logs
 
@@ -643,8 +552,6 @@ results/
 
 These logs provide a record of every test prediction, including incorrect classifications and their confidence scores.
 
----
-
 ## 15. Comparative Analysis
 
 ### 15.1 Overall Model Comparison
@@ -653,12 +560,10 @@ Both models are compared using their official test-set results.
 
 | Evaluation Metric | Custom CNN | MobileNetV2 |
 |---|---:|---:|
-| Test Accuracy | 79.77% | **89.36%** |
-| Test Loss | 0.6084 | **0.3575** |
-| Macro Precision | 81.38% | **89.33%** |
-| Macro Recall | 79.77% | **89.36%** |
-| Macro F1-Score | 79.60% | **89.30%** |
-| Weighted F1-Score | 79.60% | **89.30%** |
+| Test Accuracy | 80.28% | **89.13%** |
+| Test Loss | 0.5898 | **0.3360** |
+| Macro F1-Score | 79.92% | **89.13%** |
+| Weighted F1-Score | 79.92% | **89.13%** |
 
 ### 15.2 Performance Visualization
 
@@ -666,11 +571,11 @@ Both models are compared using their official test-set results.
 
 ### 15.3 Comparative Findings
 
-- MobileNetV2 achieved 89.36% test accuracy, compared with 79.77% for the Custom CNN.
-- The accuracy improvement was 9.59 percentage points.
+- MobileNetV2 achieved 89.13% test accuracy, compared with 80.28% for the Custom CNN.
+- The accuracy improvement was 8.85 percentage points.
 - MobileNetV2 achieved a lower test loss.
 - MobileNetV2 achieved a higher macro F1-score, indicating stronger performance across the ten classes.
-- The pretrained architecture performed better on visually challenging categories.
+- The pretrained architecture performed better overall on the CIFAR-10 test set.
 - Both models still experienced errors when distinguishing visually similar animal classes.
 
 **Overall Result:** MobileNetV2 achieved better performance than the Custom CNN on the CIFAR-10 test dataset.
@@ -678,8 +583,6 @@ Both models are compared using their official test-set results.
 The model comparison values are also available in:
 
 `results/model_comparison.csv`
-
----
 
 ## 16. Project Structure
 
@@ -715,8 +618,6 @@ CIFAR10-Image-Classification/
 ├── README.md
 └── requirements.txt
 ```
-
----
 
 ## 17. Installation and Execution
 
@@ -788,9 +689,7 @@ mobilenet_model = tf.keras.models.load_model(
 
 The complete notebook retrains the models when executed from the beginning. Loading the saved models allows inference without repeating the training process.
 
----
-
-## 18. Key Observations
+## 18. Key Findings
 
 1. A custom CNN can learn useful visual features directly from the target dataset.
 2. Transfer learning provides a strong starting point by reusing pretrained visual representations.
@@ -806,7 +705,7 @@ This project implements a complete image classification pipeline using the CIFAR
 
 Both models undergo preprocessing, training, evaluation, and inference. Their performance is analyzed using classification reports, confusion matrices, training curves, sample predictions, and prediction logs.
 
-MobileNetV2 achieved the better overall result, with 89.36% test accuracy and an 89.30% macro F1-score, outperforming the Custom CNN.
+MobileNetV2 achieved the better overall result, with 89.13% test accuracy and an 89.13% macro F1-score, outperforming the Custom CNN.
 
 The project demonstrates the practical application of convolutional neural networks, transfer learning, fine-tuning, image preprocessing, and model evaluation in computer vision.
 
